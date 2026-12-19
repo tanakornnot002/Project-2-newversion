@@ -1,0 +1,15 @@
+cat << 'EOF' > .gitignore
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.agents/
+
+TSfabrics/
+output_Data/
+*.pth
+*.pt
+*.jpg
+*.jpeg
+*.png
+EOF
