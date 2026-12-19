@@ -162,7 +162,7 @@ def main():
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
     # Step D: เทรนโมเดล
-    print("เริ่มเทรน ResNet-18...")
+    print("เริ่มเทรน ResNet-18... ได้เลยจ้าาาาาา")
     for ep in range(1, NUM_EPOCHS + 1):
         model.train()
         running_loss = 0.0
