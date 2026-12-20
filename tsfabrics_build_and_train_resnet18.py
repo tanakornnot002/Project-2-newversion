@@ -3,7 +3,6 @@ import random
 import numpy as np
 import pandas as pd
 from PIL import Image
-from sklearn.model_selection import train_test_split
 
 import torch
 import torch.nn as nn
@@ -11,14 +10,15 @@ from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms, models
 
 # ==========================================
-# 1. ตั้งค่าพารามิเตอร์หลัก
+# 1. ตั้งค่าพารามิเตอร์หลัก (ตั้งค่า BASE_DIR ได้ ไม่ hardcode path)
 # ==========================================
-TSFABRICS_DIR = "/home/tanakorn/Project2/TSfabrics"
+BASE_DIR = os.environ.get("PROJECT_BASE_DIR", os.getcwd())
+TSFABRICS_DIR = os.path.join(BASE_DIR, "TSfabrics")
 IMAGE_DIR = os.path.join(TSFABRICS_DIR, "IMAGE")
 ANNOT_DIR = os.path.join(TSFABRICS_DIR, "ANNOTATION")
 
-MANIFEST_CSV = "resnet18_output/csv/tsfabrics_manifest_01.csv"
-OUTPUT_PRED_CSV = "resnet18_output/csv/tsfabrics_resnet18_01.csv"
+MANIFEST_CSV = os.path.join(BASE_DIR, "resnet18_output", "csv", "tsfabrics_manifest_01.csv")
+OUTPUT_PRED_CSV = os.path.join(BASE_DIR, "resnet18_output", "csv", "tsfabrics_resnet18_01.csv")
 
 # เลือก Sequence ที่ต้องการใช้:
 # - ตั้งเป็น None หากต้องการใช้ครบทั้ง 22 Sequence
@@ -130,11 +130,18 @@ def main():
     print(f"สร้าง Manifest สำเร็จ: {MANIFEST_CSV}")
     print(f"รวมทั้งหมด: {len(df)} ภาพ | Normal (0): {n_normal} | Detection/Defect (1): {n_defect}\n")
 
-    # Step B: แบ่ง Train 70% / Test 30%
-    train_df, test_df = train_test_split(
-        df, test_size=0.3, random_state=SEED, stratify=df["true_label"]
-    )
-    print(f"Train: {len(train_df)} ภาพ | Test: {len(test_df)} ภาพ\n")
+    # Step B: แบ่ง Train 70% แรก / Test 30% ท้าย ตามลำดับเฟรมของแต่ละ sequence
+    train_parts = []
+    test_parts = []
+    for seq, group in df.groupby("sequence", sort=True):
+        group = group.sort_values("image_name").reset_index(drop=True)
+        split_idx = int(len(group) * 0.7)
+        train_parts.append(group.iloc[:split_idx])
+        test_parts.append(group.iloc[split_idx:])
+
+    train_df = pd.concat(train_parts, ignore_index=True)
+    test_df = pd.concat(test_parts, ignore_index=True)
+    print(f"Sequential Split -> Train: {len(train_df)} ภาพ | Test: {len(test_df)} ภาพ\n")
 
     # Transform แปลงภาพเป็นตัวเลข (Normalize ตามมาตรฐาน ResNet-18)
     transform = transforms.Compose([
@@ -215,11 +222,12 @@ def main():
                 })
 
     acc = (correct / total) * 100
-    print(f"\n✅ เสร็จสิ้น! Test Accuracy = {acc:.2f}%")
+    print(f"\n เสร็จสิ้น! Test Accuracy = {acc:.2f}%")
 
+    os.makedirs(os.path.dirname(OUTPUT_PRED_CSV), exist_ok=True)
     out_df = pd.DataFrame(results).sort_values(by=["sequence", "image_name"])
     out_df.to_csv(OUTPUT_PRED_CSV, index=False)
-    print(f"💾 บันทึกไฟล์ผลลัพธ์ 0/1 ไว้ที่: {OUTPUT_PRED_CSV} ({len(out_df)} ภาพ)")
+    print(f" บันทึกไฟล์ผลลัพธ์ 0/1 ไว้ที่: {OUTPUT_PRED_CSV} ({len(out_df)} ภาพ)")
 
 if __name__ == "__main__":
     main()

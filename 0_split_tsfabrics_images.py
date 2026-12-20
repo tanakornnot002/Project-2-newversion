@@ -3,9 +3,9 @@ import shutil
 import pandas as pd
 
 # ==============================================================================
-# 1. กำหนดพาธของชุดข้อมูล TSfabrics และโฟลเดอร์ปลายทางใน Project2
+# 1. กำหนดพาธของชุดข้อมูล TSfabrics และโฟลเดอร์ปลายทาง (ตั้งค่าได้ ไม่ hardcode)
 # ==============================================================================
-project_root = "/home/tanakorn/Project2"
+project_root = os.environ.get("PROJECT_BASE_DIR", os.getcwd())
 base_dir = os.path.join(project_root, "TSfabrics")
 csv_dir = os.path.join(base_dir, "CSV")
 image_root_dir = os.path.join(base_dir, "IMAGE")
@@ -40,9 +40,11 @@ def find_existing_image(img_folder, raw_name):
 
 # ==============================================================================
 # 2. วนลูปอ่านทุกไฟล์ CSV ใน TSfabrics/CSV และแยกภาพตามป้ายกำกับ:
-#    - Label == 1           -> Normal (0)
-#    - Label in {2,3,4,5}   -> Detection (1)
+#    - รอยตัด = 0 (defect_count > 0 หรือ Label > 1):
+#      - Label == 1           -> Normal (0)
+#      - Label in {2,3,4,5}   -> Detection (1)
 # ==============================================================================
+DEFECT_THRESHOLD = 0  # รอยตัด = 0 ให้ตรงกับสคริปต์เทรน
 csv_files = sorted([f for f in os.listdir(csv_dir) if f.lower().endswith(".csv")])
 if not csv_files:
     raise FileNotFoundError(f"ไม่พบไฟล์ .csv ในโฟลเดอร์: {csv_dir}")
@@ -52,7 +54,7 @@ total_normal = 0
 total_detection = 0
 total_missing = 0
 
-print(f"พบทั้งหมด {len(csv_files)} sequence ใน {csv_dir}\n" + "=" * 60)
+print(f"พบทั้งหมด {len(csv_files)} sequence ใน {csv_dir} (รอยตัด = {DEFECT_THRESHOLD})\n" + "=" * 60)
 
 for csv_file in csv_files:
     folder_name = os.path.splitext(csv_file)[0]
@@ -132,7 +134,7 @@ all_manifest_path = os.path.join(output_base_dir, "all_sequences_split_summary.c
 pd.DataFrame(all_summary_records).to_csv(all_manifest_path, index=False, encoding="utf-8-sig")
 
 print("=" * 60)
-print("แยกไฟล์ภาพทุก sequence เสร็จสมบูรณ์:")
+print(f"แยกไฟล์ภาพทุก sequence เสร็จสมบูรณ์ (รอยตัด = {DEFECT_THRESHOLD}):")
 print(f" 1. Normal    (Label=1 -> 0)   รวม: {total_normal:,} ภาพ")
 print(f" 2. Detection (Label 2-5 -> 1) รวม: {total_detection:,} ภาพ")
 print(f" - ไฟล์สรุปรวมทุก sequence: {os.path.abspath(all_manifest_path)}")
