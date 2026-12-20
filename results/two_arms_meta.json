@@ -1,0 +1,186 @@
+{
+ "P0": 0.03548052505454415,
+ "L": 2.1953125,
+ "lam": 0.1,
+ "n": 100,
+ "p1": [
+  0.05,
+  0.06,
+  0.08,
+  0.1,
+  0.12,
+  0.15,
+  0.2
+ ],
+ "T": 0.11662333458662033,
+ "k": 5094,
+ "calib_exceed": 0.035227272727272725,
+ "R": [
+  2000,
+  500,
+  100
+ ],
+ "seed_base": 20261222,
+ "quick": true,
+ "arms": {
+  "not": {
+   "FPR": 0.000370823599213854,
+   "TPR": 0.9828629032258065,
+   "d0": 0.03548052505454415,
+   "p_in": 0.035230158446296365
+  },
+  "dee_same": {
+   "FPR": 0.02376979270960804,
+   "TPR": 0.9667338709677419,
+   "d0": 0.03548052505454415,
+   "p_in": 0.05722665331378089
+  },
+  "dee_d0": {
+   "FPR": 0.02376979270960804,
+   "TPR": 0.9667338709677419,
+   "d0": 0.0,
+   "p_in": 0.02376979270960804
+  }
+ },
+ "per_sequence_dee": {
+  "T1_S148_I108_1": {
+   "n": 968,
+   "defect": 212,
+   "normal_exceed": 0.037037037037037035,
+   "defect_exceed": 0.9858490566037735
+  },
+  "T1_S148_I108_2": {
+   "n": 1487,
+   "defect": 65,
+   "normal_exceed": 0.020393811533052038,
+   "defect_exceed": 0.9384615384615385
+  },
+  "T1_S164_I192_1": {
+   "n": 322,
+   "defect": 5,
+   "normal_exceed": 0.04100946372239748,
+   "defect_exceed": 0.6
+  },
+  "T1_S164_I193_1": {
+   "n": 275,
+   "defect": 4,
+   "normal_exceed": 0.033210332103321034,
+   "defect_exceed": 0.0
+  },
+  "T1_S164_I199_1": {
+   "n": 402,
+   "defect": 0,
+   "normal_exceed": 0.007462686567164179,
+   "defect_exceed": null
+  },
+  "T1_S164_I36_1": {
+   "n": 555,
+   "defect": 0,
+   "normal_exceed": 0.08828828828828829,
+   "defect_exceed": null
+  },
+  "T1_S174_I108_1": {
+   "n": 167,
+   "defect": 46,
+   "normal_exceed": 0.1487603305785124,
+   "defect_exceed": 0.9565217391304348
+  },
+  "T1_S174_I111_1": {
+   "n": 5662,
+   "defect": 1,
+   "normal_exceed": 0.02826355767532238,
+   "defect_exceed": 1.0
+  },
+  "T1_S177_I108_1": {
+   "n": 4783,
+   "defect": 0,
+   "normal_exceed": 0.02467070876019235,
+   "defect_exceed": null
+  },
+  "T1_S179_I35_1": {
+   "n": 547,
+   "defect": 0,
+   "normal_exceed": 0.113345521023766,
+   "defect_exceed": null
+  },
+  "T1_S478_I118_1": {
+   "n": 1016,
+   "defect": 78,
+   "normal_exceed": 0.013859275053304905,
+   "defect_exceed": 0.9358974358974359
+  },
+  "T1_S478_I118_2": {
+   "n": 878,
+   "defect": 36,
+   "normal_exceed": 0.011876484560570071,
+   "defect_exceed": 0.9722222222222222
+  },
+  "T1_S555_I117_1": {
+   "n": 5501,
+   "defect": 519,
+   "normal_exceed": 0.005620232838217583,
+   "defect_exceed": 0.9903660886319846
+  },
+  "T2_S262_I45_1": {
+   "n": 458,
+   "defect": 0,
+   "normal_exceed": 0.013100436681222707,
+   "defect_exceed": null
+  },
+  "T2_S262_I52_1": {
+   "n": 520,
+   "defect": 0,
+   "normal_exceed": 0.011538461538461539,
+   "defect_exceed": null
+  },
+  "T2_S287_I184_1": {
+   "n": 588,
+   "defect": 0,
+   "normal_exceed": 0.04251700680272109,
+   "defect_exceed": null
+  },
+  "T2_S287_I185_1": {
+   "n": 352,
+   "defect": 26,
+   "normal_exceed": 0.03374233128834356,
+   "defect_exceed": 0.7307692307692307
+  },
+  "T2_S303_I44_1": {
+   "n": 571,
+   "defect": 0,
+   "normal_exceed": 0.014010507880910683,
+   "defect_exceed": null
+  },
+  "T2_S466_I39_1": {
+   "n": 1265,
+   "defect": 0,
+   "normal_exceed": 0.021343873517786563,
+   "defect_exceed": null
+  },
+  "T3_S165_I175_1": {
+   "n": 533,
+   "defect": 0,
+   "normal_exceed": 0.013133208255159476,
+   "defect_exceed": null
+  },
+  "T3_S165_I178_1": {
+   "n": 560,
+   "defect": 0,
+   "normal_exceed": 0.010714285714285714,
+   "defect_exceed": null
+  },
+  "T3_S165_I178_2": {
+   "n": 549,
+   "defect": 0,
+   "normal_exceed": 0.009107468123861567,
+   "defect_exceed": null
+  }
+ },
+ "sha256": {
+  "scores": "9e623b0f73200819556de689bdb93ac463e118b15a66ae8b436abd30252f3147",
+  "not_csv": "acdb3ab5e47908f88f7d813e12a731907a41edf462055d0d201136d28562abc3",
+  "not_npz": "bedf7eebcc705d7a5dcf0d81ce7639de23dc4c0ae7b10d94a06dd344e650d755"
+ },
+ "numpy": "2.5.4",
+ "seconds": 11
+}
